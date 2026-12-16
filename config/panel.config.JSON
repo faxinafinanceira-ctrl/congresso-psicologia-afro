@@ -1,0 +1,100 @@
+{
+  "_sobre": "Arquivo centralizado de parâmetros configuráveis do I Congresso Internacional de Psicologia Africana, Afrodiaspórica e Afro-Indígena. Identidade visual, cores e tipografia permanecem intactas em styles/tokens.css.",
+  "animacoes": {
+    "pulsoAxeIntervaloMs": { "valor": 4000, "comentario": "Define o ciclo em milissegundos da respiração vital dourada nos botões principais de inscrição e submissão." },
+    "revelacaoCircularDuracaoMs": { "valor": 650, "comentario": "Define a duração em milissegundos da transição simbólica inspirada no tempo espiralado (Sankofa)." },
+    "frisoAbpnAtrasoPassoMs": { "valor": 70, "comentario": "Controla o intervalo escalonado em milissegundos no preenchimento progressivo dos triângulos do friso da ABPN." },
+    "ondulacaoKenteDuracaoMs": { "valor": 1200, "comentario": "Define a suavidade da transição visual nos divisores curvos inspirados na tecelagem Kente / Pano da Costa." },
+    "transicaoGaleriaMs": { "valor": 380, "comentario": "Controla a duração da troca entre fotografias da galeria Coroas Vivas e Mãos que Guardam o Tempo." },
+    "transicaoModalMs": { "valor": 220, "comentario": "Define a velocidade de abertura e fechamento das janelas modais dos Mistérios do Orí e minibiografias." },
+    "transicaoAcordeaoFaqMs": { "valor": 200, "comentario": "Define o tempo de transição visual ao expandir ou recolher itens das perguntas frequentes." }
+  },
+  "dimensoesLimites": {
+    "larguraMaximaConteudoPx": { "valor": 1400, "comentario": "Define a largura máxima do contêiner principal (.wrap) nas telas desktop para alinhamento uniforme e respiro proporcional à tipografia ampliada." },
+    "larguraLeituraMaxCh": { "valor": 62, "comentario": "Limita a largura máxima de blocos textuais contínuos em caracteres para conforto de leitura." },
+    "larguraMaximaModalPx": { "valor": 800, "comentario": "Controla a largura máxima das janelas modais de hotspots semióticos e minibiografias dos palestrantes." },
+    "respiroCabecalhoSecaoPx": { "valor": 60, "comentario": "Define o espaçamento vertical entre o título da seção e o conteúdo principal no desktop." },
+    "respiroCardsGradePx": { "valor": 30, "comentario": "Define a distância padrão entre cartões nas grades de destaques, eixos e palestrantes." },
+    "limiteResumoBioCaracteres": { "valor": 190, "comentario": "Limita o resumo exibido no cartão do palestrante antes da abertura completa da minibiografia." },
+    "maximoColunasPalestrantesDesktop": { "valor": 3, "comentario": "Define a quantidade máxima de colunas na grade de cards em arco dos palestrantes em telas largas." }
+  },
+  "movimentoInteracao": {
+    "limiarIntersecaoFriso": { "valor": 0.25, "comentario": "Define a fração visível na tela (0 a 1) necessária para acionar o preenchimento progressivo do friso da ABPN." },
+    "elevacaoCardHoverPx": { "valor": 2, "comentario": "Controla a amplitude vertical em pixels da microinteração de elevação ao focar ou passar o cursor em cards." },
+    "escalaZoomFotoHover": { "valor": 1.03, "comentario": "Ajusta o fator sutil de aproximação interna em fotografias ligadas ao passar o cursor." },
+    "deslocamentoSetaHoverPx": { "valor": 3, "comentario": "Define o avanço horizontal em pixels das setas interativas ao foco ou hover." },
+    "habilitarSuporteTecladoSetas": { "valor": true, "comentario": "Ativa navegação por setas do teclado nas abas de programação e nos controles da galeria." },
+    "fecharModalComEsc": { "valor": true, "comentario": "Permite fechar modais ativos (hotspots do Orí e minibiografias) pressionando a tecla Escape." }
+  },
+  "comportamento": {
+    "dataAlvoContagemIso": { "valor": "2027-03-18T08:30:00-03:00", "comentario": "Define data e fuso horário oficial de Brasília (abertura na UEM) para a contagem regressiva." },
+    "atualizacaoContagemMs": { "valor": 1000, "comentario": "Define a frequência em milissegundos de atualização da contagem regressiva até o congresso." },
+    "abaProgramacaoInicial": { "valor": "2027-03-18", "comentario": "Seleciona o dia exibido inicialmente ao carregar a seção de programação completa." },
+    "filtroModalidadeInicial": { "valor": "todas", "comentario": "Define o filtro inicial de modalidade na grade de programação (todas, mesas, oficinas, posteres, rituais)." },
+    "pontoCampusInicialId": { "valor": "auditorio-central", "comentario": "Define qual marcador de búzio do mapa da UEM inicia selecionado por padrão para leitura." },
+    "slideGaleriaInicial": { "valor": 0, "comentario": "Define o índice inicial exibido no visualizador da galeria Coroas Vivas." },
+    "duracaoLembreteIcsHoras": { "valor": 10, "comentario": "Define a janela diária padrão em horas para cada dia do evento gerado no arquivo .ICS." },
+    "lembreteAntecedenciaMinutosIcs": { "valor": 1440, "comentario": "Define o alerta antecipado padrão (1440 min = 24 horas antes) incluído no arquivo .ICS." },
+    "endpointInscricao": { "valor": "", "comentario": "URL de destino oficial quando houver integração de backend; vazio mantém validação local e aviso provisório." },
+    "endpointLembreteAgenda": { "valor": "", "comentario": "URL de destino oficial para lembretes por e-mail ou WhatsApp; vazio mantém validação local provisória." },
+    "atrasoStatusEnvioMs": { "valor": 300, "comentario": "Define o tempo mínimo de feedback visual ao processar validações ou geração local de comprovante." },
+    "permitirMultiplosFaqAbertos": { "valor": false, "comentario": "Define se o acordeão do FAQ fecha itens anteriores ao abrir uma nova pergunta (false = um aberto por vez)." }
+  },
+  "featureFlags": {
+    "habilitarContagemRegressiva": { "valor": true, "comentario": "Liga ou desliga a contagem regressiva dinâmica no cabeçalho Hero até 18 de março de 2027." },
+    "habilitarFrisoAbpn": { "valor": true, "comentario": "Liga ou desliga a animação de preenchimento dourado no friso geométrico da ABPN durante o scroll." },
+    "habilitarPulsacaoAxe": { "valor": true, "comentario": "Liga ou desliga a pulsação vital de 4 segundos nos botões principais quando o movimento não estiver reduzido." },
+    "habilitarMapaInterativoUem": { "valor": true, "comentario": "Liga ou desliga os marcadores interativos em concha de búzio e rotas acessíveis no território da UEM." },
+    "habilitarHotspotsOri": { "valor": true, "comentario": "Liga ou desliga os pontos clicáveis e modais explicativos sobre a Figura 1 dos Mistérios do Orí." },
+    "habilitarGaleriaVisual": { "valor": true, "comentario": "Liga ou desliga os controles interativos do ensaio Coroas Vivas e mosaico Mãos que Guardam o Tempo." },
+    "habilitarFiltrosProgramacao": { "valor": true, "comentario": "Liga ou desliga as abas por dia, filtros por modalidade e exportação PDF da programação." },
+    "habilitarSaveTheDate": { "valor": true, "comentario": "Liga ou desliga os botões de sincronização Google Agenda, Apple Calendar, .ICS e formulário de lembrete." },
+    "habilitarFormularioInscricao": { "valor": true, "comentario": "Liga ou desliga a validação interativa e campos inclusivos do formulário de inscrição gratuita." },
+    "habilitarModaisPalestrantes": { "valor": true, "comentario": "Liga ou desliga a abertura de detalhes e minibiografia ao acionar os cartões em arco dos palestrantes." },
+    "habilitarAcordeaoFaq": { "valor": true, "comentario": "Liga ou desliga o comportamento de acordeão interativo nas perguntas frequentes (se false, todas ficam abertas)." }
+  },
+  "preloader": {
+    "featureFlags": {
+      "enabled": { "valor": true, "comentario": "Liga (true) ou desliga (false) a exibição do preloader na inicialização da página." },
+      "lockScroll": { "valor": true, "comentario": "Bloqueia a rolagem do body enquanto o preloader estiver ativo." },
+      "respectReducedMotion": { "valor": true, "comentario": "Respeita a preferência do sistema prefers-reduced-motion: reduce, pulando a animação quadro a quadro." },
+      "waitForWindowLoad": { "valor": true, "comentario": "Exige que o evento window.load tenha sido concluído antes de iniciar o Upward Wipe de saída." },
+      "dispatchFinishedEvent": { "valor": true, "comentario": "Dispara o CustomEvent 'preloader:finished' no window ao iniciar a saída do preloader." },
+      "removeDomOnFinish": { "valor": true, "comentario": "Remove o elemento #preloader do DOM após o término da transição CSS de saída." }
+    },
+    "animacao": {
+      "totalDurationMs": { "valor": 3000, "comentario": "Duração fixa total da sequência de quadros em milissegundos (3000 ms = 3s para 88 quadros a ~29,33 fps / ~34,09 ms por quadro)." },
+      "exitTransitionMs": { "valor": 600, "comentario": "Duração da transição CSS Upward Wipe (transform/visibility) em milissegundos e fallback caso transitionend não dispare." },
+      "reducedMotionDelayMs": { "valor": 0, "comentario": "Atraso opcional em milissegundos antes de ocultar o preloader quando prefers-reduced-motion: reduce está ativo." }
+    },
+    "dimensoes": {
+      "canvasWidth": { "valor": 1280, "comentario": "Largura lógica interna do elemento canvas em pixels." },
+      "canvasHeight": { "valor": 720, "comentario": "Altura lógica interna do elemento canvas em pixels." },
+      "maxContainerWidthPx": { "valor": 1280, "comentario": "Largura máxima do container responsivo do preloader em pixels." },
+      "cols": { "valor": 8, "comentario": "Quantidade de colunas na grade interna de cada arquivo sprite sheet WebP." },
+      "rows": { "valor": 1, "comentario": "Quantidade de linhas na grade interna de cada arquivo sprite sheet WebP." },
+      "framesPerFile": { "valor": 8, "comentario": "Quantidade de quadros contidos em cada arquivo WebP." },
+      "totalFrames": { "valor": 88, "comentario": "Número total de quadros da animação (11 arquivos x 8 quadros = 88, índices 0 a 87)." }
+    },
+    "comportamento": {
+      "assetsBasePath": { "valor": "./assets/pre/", "comentario": "Caminho base da pasta onde os arquivos WebP das sprite sheets estão armazenados." },
+      "files": {
+        "valor": [
+          "Grupo 01.webp",
+          "Grupo 02.webp",
+          "Grupo 03.webp",
+          "Grupo 04.webp",
+          "Grupo 05.webp",
+          "Grupo 06.webp",
+          "Grupo 07.webp",
+          "Grupo 08.webp",
+          "Grupo 09.webp",
+          "Grupo 10.webp",
+          "Grupo 11.webp"
+        ],
+        "comentario": "Lista ordenada dos 11 arquivos WebP que compõem os 88 quadros da animação."
+      },
+      "assetLoadTimeoutMs": { "valor": 15000, "comentario": "Tempo máximo de espera (ms) pelo carregamento das imagens antes de liberar o preloader em caso de falha de rede." }
+    }
+  }
+}

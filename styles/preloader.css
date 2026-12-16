@@ -1,0 +1,67 @@
+/* ==========================================================================
+   Preloader Sprite Sheet WebP — Estilos e Transição Upward Wipe
+   ========================================================================== */
+
+/* Bloqueia rolagem enquanto o preloader estiver ativo */
+body.preloader-lock {
+  overflow: hidden;
+  height: 100vh;
+  height: 100dvh;
+}
+
+/* Overlay em tela cheia acima da navegação e modais */
+#preloader {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 9999;
+  background: #2f0c13;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  will-change: transform;
+  transform: translateY(0);
+  visibility: visible;
+  transition:
+    transform var(--preloader-exit-duration, 0.6s) cubic-bezier(0.85, 0, 0.15, 1),
+    visibility var(--preloader-exit-duration, 0.6s);
+}
+
+/* Container responsivo 1280x720 preservando 16:9 sem distorção */
+.preloader__stage {
+  width: min(100vw, calc(100vh * 16 / 9), var(--preloader-max-width, 1280px));
+  max-height: 100vh;
+  max-height: 100dvh;
+  aspect-ratio: 16 / 9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#preloader-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Estado de saída: Upward Wipe */
+#preloader.is-hidden {
+  transform: translateY(-100%);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Acessibilidade: reduz movimento para usuários com prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  #preloader {
+    transition: opacity 0.25s ease, visibility 0.25s;
+  }
+
+  #preloader.is-hidden {
+    transform: none;
+    opacity: 0;
+  }
+}

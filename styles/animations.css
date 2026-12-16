@@ -1,0 +1,75 @@
+/*
+ * Animações simbólicas do I Congresso (Seção 12.2 do documento):
+ * - Friso Geométrico da ABPN com preenchimento progressivo dourado
+ * - Faixa Kente / Pano da Costa com transição sutil entre blocos
+ * - Pulsação de Axé (4s) nos botões principais de Inscrição e Submissão
+ * - Desativação automática integral em prefers-reduced-motion: reduce
+ */
+
+@keyframes axePulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--brand-gold) 0%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 6px color-mix(in oklab, var(--brand-gold) 36%, transparent);
+  }
+}
+
+.btn--axe-pulse {
+  animation: axePulse var(--cfg-axe-pulse-ms, 4000ms) ease-in-out 1;
+}
+
+.btn--axe-pulse:hover,
+.btn--axe-pulse:focus-visible {
+  animation: axePulse var(--cfg-axe-pulse-ms, 4000ms) ease-in-out infinite;
+}
+
+/* Friso ABPN dentro de .wrap: preenchimento progressivo em Ouro Solar (#C49A45) */
+.abpn-tri polygon {
+  transition: fill var(--cfg-reveal-ms, 650ms) var(--ease), stroke var(--cfg-reveal-ms, 650ms) var(--ease);
+  transition-delay: var(--tri-delay, 0ms);
+}
+
+.abpn-frieze.is-lit .abpn-tri polygon {
+  fill: var(--brand-gold);
+  stroke: var(--brand-terracotta);
+}
+
+.abpn-frieze.is-lit .abpn-tri--hollow polygon {
+  fill: color-mix(in oklab, var(--brand-gold) 28%, transparent);
+  stroke: var(--brand-gold);
+}
+
+/* Faixa simbólica Kente / Pano da Costa via CSS puro sem SVG largo fora do fluxo */
+#objetivos::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 6px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--brand-terracotta) 0 24px,
+    var(--brand-gold) 24px 42px,
+    var(--brand-ebony) 42px 54px,
+    var(--brand-ewe) 54px 72px
+  );
+  transition: opacity var(--cfg-kente-ms, 1200ms) var(--ease);
+  pointer-events: none;
+}
+
+/* Acessibilidade sensorial estrita */
+@media (prefers-reduced-motion: reduce) {
+  .btn--axe-pulse {
+    animation: none !important;
+    box-shadow: none !important;
+  }
+  .abpn-tri polygon,
+  #objetivos::after,
+  .speaker-card,
+  .faq-item__icon {
+    transition: none !important;
+    animation: none !important;
+  }
+}

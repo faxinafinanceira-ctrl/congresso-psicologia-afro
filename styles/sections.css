@@ -1,0 +1,1299 @@
+/*
+ * Estilos de seções e componentes específicos do I Congresso.
+ * Respeita rigorosamente container lines (L..R), split k=6 e semiótica oficial.
+ */
+
+/* ---------------- HERO PORTAL DO RETORNO ---------------- */
+.hero--photo .hero__text {
+  padding: clamp(18px, 2vw, 28px);
+  border-top: 4px solid var(--brand-gold);
+}
+
+.hero--photo .hero__text > * + * {
+  margin-top: var(--s-3);
+}
+
+@media (min-width: 1024px) {
+  .hero--photo .hero__text {
+    width: min(100%, calc(56% - var(--gutter) / 2));
+  }
+}
+
+.hero-crest {
+  display: flex;
+  align-items: center;
+  padding-bottom: var(--s-2);
+  border-bottom: 1px solid var(--line);
+}
+
+.hero-crest__svg {
+  width: 220px;
+  max-width: 100%;
+  height: 24px;
+  display: block;
+}
+
+.hero--photo h1 {
+  font-size: var(--ly-h1-xl);
+  line-height: 1.08;
+  max-width: none;
+}
+
+.hero--photo .hero__lead {
+  max-width: 58ch;
+}
+
+/* Contagem regressiva compacta em uma linha tipográfica sem grade órfã */
+.hero-countdown {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  padding: var(--s-2) var(--s-3);
+  background: var(--p-surface);
+  border: 1px solid var(--brand-gold);
+  border-radius: var(--r-md);
+}
+
+.hero-countdown[hidden] {
+  display: none;
+}
+
+.hero-countdown__readout {
+  margin: 0;
+  font-size: var(--t-body);
+  line-height: 1.35;
+  color: var(--p-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-countdown__readout strong {
+  color: var(--brand-terracotta);
+  font-weight: 600;
+}
+
+.countdown-pause {
+  width: 54px;
+  height: 54px;
+  flex: none;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: var(--p-bg);
+  color: var(--p-ink);
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+@media (max-width: 1023px) {
+  .hero--photo .hero__text {
+    border-top: 0;
+    padding: 0;
+  }
+  .hero-crest {
+    display: none;
+  }
+}
+
+@media (max-width: 639px) {
+  .hero--photo .hero__text > * + * {
+    margin-top: var(--s-2);
+  }
+  .hero--photo .hero-notice {
+    font-size: 16.9px;
+    line-height: 1.32;
+  }
+  .hero--photo .hero__lead {
+    font-size: 19.5px;
+    line-height: 1.4;
+  }
+  .hero-countdown {
+    padding: 8px var(--s-3);
+    gap: var(--s-2);
+  }
+  .hero-countdown__readout {
+    font-size: 18.2px;
+  }
+}
+
+/* ---------------- FRISO GEOMÉTRICO DA ABPN DENTRO DE .WRAP ---------------- */
+.abpn-frieze {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: var(--s-4);
+}
+
+.abpn-tri {
+  width: 14px;
+  height: 11px;
+  flex: none;
+}
+
+.abpn-tri polygon {
+  fill: var(--brand-ebony);
+  stroke: var(--brand-ebony);
+  stroke-width: 1.2;
+}
+
+.abpn-tri--hollow polygon {
+  fill: transparent;
+  stroke: var(--brand-terracotta);
+}
+
+/* ---------------- MOLDURAS SVG SIMBÓLICAS DE SEÇÃO ---------------- */
+.symbolic-frame {
+  background: var(--p-surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-lg);
+  padding: var(--s-4);
+  display: grid;
+  place-items: center;
+}
+
+.symbolic-frame--ivory {
+  background: var(--p-bg);
+}
+
+.symbolic-frame--dark {
+  background: var(--p-inv-surface);
+  border-color: color-mix(in oklab, var(--brand-gold) 45%, transparent);
+}
+
+.symbolic-frame svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ---------------- 4 PILARES DO CONGRESSO ---------------- */
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-2) var(--s-3);
+  margin-top: var(--s-3);
+}
+
+.pillar-chip {
+  display: grid;
+  gap: 6px;
+  padding: var(--s-3) var(--s-4);
+  background: var(--p-bg);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--brand-gold);
+  border-radius: var(--r-sm);
+}
+
+@media (max-width: 639px) {
+  .pillars-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.pillar-chip__head {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.pillar-chip__icon {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  color: var(--brand-terracotta);
+}
+
+.pillar-chip__name {
+  font-weight: 500;
+  color: var(--brand-terracotta);
+  font-size: var(--t-body);
+}
+
+.pillar-chip__desc {
+  font-size: var(--t-small);
+  line-height: 1.4;
+  color: var(--p-ink);
+}
+
+/* ---------------- LOCAL DO EVENTO (UEM + BÚZIOS INTERATIVOS) ---------------- */
+.campus-map {
+  position: relative;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  background: var(--p-bg);
+}
+
+.campus-map__frame {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.campus-map__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.campus-map__tint {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in oklab, var(--brand-terracotta) 24%, transparent);
+  pointer-events: none;
+}
+
+.cowrie-marker {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 2px solid var(--brand-gold);
+  background: var(--brand-ivory);
+  color: var(--brand-terracotta);
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  z-index: 3;
+}
+
+.cowrie-marker[aria-pressed="true"] {
+  background: var(--brand-terracotta);
+  color: var(--brand-ivory);
+  border-color: var(--brand-gold);
+}
+
+.cowrie-marker svg {
+  width: 26px;
+  height: 26px;
+}
+
+.campus-detail {
+  padding: var(--s-4) var(--s-5);
+  background: var(--p-bg);
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 8px;
+}
+
+.campus-detail__badge {
+  display: inline-flex;
+  align-items: center;
+  width: max-content;
+  max-width: 100%;
+  white-space: normal;
+  padding: 5px var(--s-4);
+  border-radius: 999px;
+  background: var(--brand-ewe);
+  color: var(--brand-ewe-ink);
+  font-size: var(--t-label);
+  font-weight: 500;
+}
+
+.campus-detail h3 {
+  font-family: var(--font-display);
+  font-size: var(--t-h3);
+  font-weight: 500;
+  color: var(--p-ink);
+}
+
+.campus-detail p {
+  font-size: var(--t-body);
+  line-height: 1.45;
+  color: var(--p-ink);
+}
+
+/* ---------------- GALERIA VISUAL & HOTSPOTS DO ORÍ ---------------- */
+.ori-interactive {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--p-surface);
+  padding: var(--s-3);
+}
+
+[data-moment="pinned-chapters"].is-live .mo-pc__visual:not(.is-on) {
+  pointer-events: none;
+}
+
+[data-moment="pinned-chapters"].is-live .mo-pc__visual.is-on {
+  pointer-events: auto;
+  z-index: 2;
+}
+
+.ori-stage {
+  position: relative;
+  height: 100%;
+  max-height: 100%;
+  aspect-ratio: 492 / 702;
+  max-width: 100%;
+}
+
+.ori-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  border-radius: var(--r-sm);
+}
+
+.ori-hotspot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 2px solid var(--brand-gold);
+  background: color-mix(in oklab, var(--brand-terracotta) 92%, transparent);
+  color: var(--brand-ivory);
+  font-family: var(--font-text);
+  font-size: var(--t-label);
+  font-weight: 500;
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.ori-hotspot:hover {
+  background: var(--brand-ebony);
+  border-color: var(--brand-gold);
+}
+
+/* ---------------- PROGRAMAÇÃO COMPLETA (LINHAS EDITORIAIS) ---------------- */
+.schedule-controls {
+  display: grid;
+  gap: var(--s-3);
+  margin-bottom: var(--s-4);
+}
+
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.filter-pill {
+  height: auto;
+  min-height: 52px;
+  padding: 8px var(--s-4);
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--p-ink);
+  font-size: var(--t-small);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.filter-pill[aria-pressed="true"] {
+  background: var(--brand-ewe);
+  border-color: var(--brand-ewe);
+  color: var(--brand-ewe-ink);
+}
+
+.schedule-row[hidden] {
+  display: none;
+}
+
+.pillar-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px var(--s-3);
+  border-radius: 999px;
+  background: var(--brand-ewe);
+  color: var(--brand-ewe-ink);
+  font-size: var(--t-label);
+  font-weight: 500;
+  margin-top: 4px;
+  width: max-content;
+  max-width: 100%;
+  white-space: normal;
+}
+
+/* ---------------- SAVE THE DATE & SANKOFA ---------------- */
+.sankofa-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--s-6);
+  align-items: start;
+  padding-top: var(--s-5);
+  border-top: 1px solid var(--brand-gold);
+}
+
+.sankofa-emblem {
+  width: 84px;
+  height: 84px;
+  flex: none;
+  color: var(--brand-gold);
+}
+
+.sankofa-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  margin-top: var(--s-5);
+}
+
+.reminder-form {
+  margin-top: var(--s-5);
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--s-3);
+  align-items: end;
+}
+
+@media (max-width: 767px) {
+  .sankofa-card {
+    grid-template-columns: 1fr;
+    gap: var(--s-4);
+  }
+  .reminder-form {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------------- SUBMISSÃO (DARK BAND) ---------------- */
+.ground-inverse .rows li {
+  border-color: color-mix(in oklab, var(--brand-gold) 32%, transparent);
+}
+
+.ground-inverse .rows__value {
+  color: var(--brand-gold-aaa, #D2AB5A);
+}
+
+.submission-cta-inline {
+  margin-top: var(--s-4);
+}
+
+/* ---------------- FORMULÁRIO DE INSCRIÇÃO ---------------- */
+#inscricoes .section-head {
+  margin-bottom: var(--s-3);
+}
+
+.reg-panel {
+  background: #FFFFFF;
+  border: 1px solid color-mix(in oklab, var(--brand-ebony) 11%, transparent);
+  border-radius: var(--r-lg);
+  padding: clamp(26px, 2.6vw, 38px);
+}
+
+.reg-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-3) var(--s-3);
+}
+
+.reg-form .field {
+  gap: 4px;
+}
+
+.reg-form .field :is(input, select) {
+  background: #FFFFFF;
+  border-color: color-mix(in oklab, var(--brand-ebony) 22%, transparent);
+}
+
+.reg-form .field__error {
+  margin-top: 2px;
+}
+
+.reg-form .field--full,
+.reg-form .fieldset-group,
+.reg-form .btn-row,
+.reg-form .form__status {
+  grid-column: 1 / -1;
+}
+
+.fieldset-group {
+  border: 0;
+  border-radius: 0;
+  padding: 2px 0;
+  margin: 0;
+  background: transparent;
+}
+
+.fieldset-group legend {
+  font-size: var(--t-small);
+  font-weight: 500;
+  color: var(--p-ink);
+  padding-inline: 0;
+  margin-bottom: 2px;
+}
+
+.check-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--s-4);
+}
+
+.check-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  font-size: var(--t-small);
+  color: var(--p-ink);
+  cursor: pointer;
+}
+
+.check-option input {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  accent-color: var(--brand-terracotta);
+}
+
+.reg-seal-frame {
+  margin-top: var(--s-3);
+}
+
+@media (max-width: 767px) {
+  .reg-panel {
+    padding: 18px 16px;
+  }
+  .reg-form {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .reg-form .field {
+    gap: 3px;
+  }
+  .fieldset-group {
+    padding: 2px 0;
+  }
+  .check-option {
+    min-height: 44px;
+  }
+  .check-grid--access {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2px var(--s-2);
+  }
+}
+
+@media (max-width: 540px) {
+  .check-grid--access {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 767px) {
+  .reg-seal-frame svg {
+    min-height: 265px;
+  }
+  #programacao .symbolic-frame svg {
+    min-height: 230px;
+  }
+  #galeria.section {
+    padding-top: calc(var(--nav) + var(--s-3));
+    padding-bottom: calc(var(--s-6) + var(--bar));
+  }
+  #galeria .mo-pc__step {
+    padding-bottom: var(--s-4);
+  }
+  #galeria .mo-pc__step:last-child {
+    padding-bottom: 0;
+  }
+  #galeria .mo-pc__step:nth-child(2) .mo-pc__visual,
+  #galeria .mo-pc__step:last-child .mo-pc__visual {
+    margin-top: var(--s-2);
+    padding: 0;
+    background: none;
+  }
+  #galeria .mo-pc__step:nth-child(2) .mo-pc__visual img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    border-radius: var(--r-sm);
+    display: block;
+  }
+  #galeria .mo-pc__step:last-child .mo-pc__visual img {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    border-radius: var(--r-sm);
+    display: block;
+  }
+  #programacao.section {
+    padding-top: calc(var(--nav) + var(--s-3));
+  }
+  #programacao .abpn-frieze {
+    margin-bottom: 6px;
+  }
+}
+
+/* ---------------- PALESTRANTES EM SILHUETA DE OGIVA (3x2 EM 1 TELA NO DESKTOP) ---------------- */
+@media (min-width: 1024px) {
+  #palestrantes.section {
+    padding-top: calc(var(--nav) + var(--s-5));
+  }
+  #palestrantes > .wrap > .section-head {
+    margin-bottom: var(--s-3);
+  }
+}
+
+.speakers-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--s-3) var(--gutter);
+}
+
+.speaker-card,
+.speaker-manifesto {
+  grid-column: auto / span 4;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--p-bg);
+  border: 1px solid color-mix(in oklab, var(--brand-gold) 70%, var(--line));
+  border-radius: var(--r-md);
+  padding: 16px 18px;
+  transition: transform var(--m-out, 120ms) var(--ease), box-shadow var(--m-out, 120ms) var(--ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .speaker-card:hover {
+    transform: translateY(var(--cfg-hover-lift, -2px));
+    box-shadow: 0 14px 32px -18px color-mix(in oklab, var(--brand-gold) 55%, transparent);
+  }
+}
+
+.speaker-arch {
+  width: 100%;
+  height: 124px;
+  margin-bottom: 10px;
+  border-radius: 90px 90px var(--r-sm) var(--r-sm);
+  border: 2px solid var(--brand-gold);
+  background: var(--brand-ebony);
+  color: var(--brand-ivory);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.speaker-arch__svg {
+  width: 100%;
+  height: 100%;
+  filter: grayscale(100%) contrast(1.1);
+}
+
+.speaker-card__name {
+  font-family: var(--font-display);
+  font-size: var(--t-h3);
+  line-height: 1.18;
+  color: var(--brand-terracotta);
+}
+
+.speaker-card__role {
+  font-size: var(--t-small);
+  color: var(--p-muted);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.speaker-card__topic {
+  font-size: var(--t-small);
+  line-height: 1.38;
+  color: var(--p-ink);
+}
+
+.speaker-card__actions {
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+@media (max-width: 1023px) {
+  .speaker-card,
+  .speaker-manifesto {
+    grid-column: auto / span 6;
+  }
+}
+
+@media (max-width: 639px) {
+  #palestrantes.section {
+    padding-top: calc(var(--nav) + var(--s-2));
+    padding-bottom: calc(var(--s-6) + var(--bar));
+  }
+  #palestrantes > .wrap > .section-head {
+    margin-bottom: 8px;
+  }
+  .speakers-grid {
+    gap: 6px;
+  }
+  .speaker-card,
+  .speaker-manifesto {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px 16px;
+  }
+  .speaker-arch {
+    width: 100%;
+    height: 96px;
+    margin-bottom: 8px;
+    border-radius: 72px 72px var(--r-sm) var(--r-sm);
+  }
+  .speaker-card__role {
+    font-size: 16.9px;
+    line-height: 1.3;
+  }
+  .speaker-card__topic {
+    font-size: 17.55px;
+    line-height: 1.32;
+  }
+  .speaker-card__actions {
+    padding-top: 2px;
+  }
+}
+
+/* ---------------- FAQ ACORDEÃO INTERATIVO AAA ---------------- */
+.faq-support {
+  padding: var(--s-4) var(--s-5);
+  background: var(--p-surface);
+  border-left: 3px solid var(--brand-gold);
+  border-radius: var(--r-sm);
+  display: grid;
+  gap: 8px;
+}
+
+.faq-support h3 {
+  font-family: var(--font-display);
+}
+
+.faq-accordion {
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--line-strong);
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.faq-item__trigger {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 64px;
+  padding: var(--s-4) 0;
+  border: 0;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  text-align: left;
+  cursor: pointer;
+  color: var(--p-ink);
+  font-family: var(--font-text);
+  font-size: var(--t-lead);
+  font-weight: 500;
+}
+
+.faq-item__icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1.5px solid var(--brand-terracotta);
+  color: var(--brand-terracotta);
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  margin-right: 4px;
+  transition: background-color var(--cfg-faq-ms, 200ms) var(--ease);
+}
+
+.faq-item__icon svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+  transition: transform var(--cfg-faq-ms, 200ms) var(--ease);
+}
+
+.faq-item__trigger[aria-expanded="true"] .faq-item__icon {
+  background: var(--brand-terracotta);
+  color: var(--brand-ivory);
+}
+
+.faq-item__trigger[aria-expanded="true"] .faq-item__icon svg {
+  transform: rotate(45deg);
+}
+
+.faq-item__panel {
+  padding: 0 0 var(--s-4);
+  color: var(--p-ink);
+  font-size: var(--t-body);
+  line-height: 1.6;
+  max-width: 66ch;
+}
+
+.faq-item__panel[hidden] {
+  display: none;
+}
+
+@media (max-width: 639px) {
+  #faq .wrap.grid {
+    gap: var(--s-2);
+  }
+  #faq .section-head {
+    margin-bottom: 4px;
+  }
+  #faq .symbolic-frame svg {
+    max-height: 94px;
+  }
+  #faq .faq-support {
+    padding: 8px 10px;
+    gap: 2px;
+  }
+  .faq-item__trigger {
+    min-height: 44px;
+    padding: 8px 0;
+  }
+  .faq-item__panel {
+    padding: 0 0 8px;
+  }
+}
+
+/* ---------------- MODAIS ACESSÍVEIS (HOTSPOTS E BIOGRAFIAS) ---------------- */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: color-mix(in oklab, var(--brand-ebony) 76%, transparent);
+  display: grid;
+  place-items: center;
+  padding: var(--s-4);
+}
+
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+.modal-dialog {
+  width: 100%;
+  max-width: var(--cfg-modal-max-w, 800px);
+  max-height: 90svh;
+  overflow-y: auto;
+  background: var(--brand-ivory);
+  color: var(--brand-ebony);
+  border: 2px solid var(--brand-gold);
+  border-radius: var(--r-lg);
+  padding: var(--s-7);
+  display: grid;
+  gap: var(--s-5);
+}
+
+.modal-dialog__head {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: var(--s-4);
+}
+
+.modal-dialog__eyebrow {
+  font-size: var(--t-label);
+  font-weight: 500;
+  color: var(--brand-terracotta);
+}
+
+.modal-dialog h3 {
+  font-family: var(--font-display);
+  font-size: var(--t-h3);
+  color: var(--brand-terracotta);
+}
+
+.modal-dialog__close {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: var(--p-surface);
+  color: var(--p-ink);
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  flex: none;
+}
+
+.modal-dialog__body {
+  font-size: var(--t-body);
+  line-height: 1.6;
+  color: var(--p-ink);
+}
+
+/* ---------------- SELO MANDALA RODAPÉ ---------------- */
+.footer-seal {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+}
+
+.footer-seal__svg {
+  width: 112px;
+  height: auto;
+  flex: none;
+  display: block;
+}
+
+/* ---------------- TEXTURA DE FUNDO DAS SEÇÕES #F8F6F2 E CARDS ELEVADOS ---------------- */
+main > section.section:not(.ground-surface):not(.ground-inverse),
+footer.closing:not(.ground-surface):not(.ground-inverse) {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--p-bg);
+}
+
+main > section.section:not(.ground-surface):not(.ground-inverse)::before,
+footer.closing:not(.ground-surface):not(.ground-inverse)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: url("../assets/img/Textura.webp");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.11;
+  filter: sepia(0.36) contrast(0.92) brightness(1.06);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+/* Superfície branca elevada sobre fundo com textura: isola texto e controles da estampa */
+.tex-card {
+  position: relative;
+  overflow: hidden;
+  --bg: #FFFFFF;
+  --surface: #FAF8F4;
+  --card: #FFFFFF;
+  background: #FFFFFF;
+  color: var(--p-ink);
+  border: 1px solid color-mix(in oklab, var(--brand-ebony) 11%, transparent);
+  border-radius: var(--r-lg);
+  box-shadow: 0 14px 36px -14px rgb(26 26 26 / 0.11), 0 2px 8px -2px rgb(26 26 26 / 0.05);
+  padding: clamp(26px, 2.6vw, 40px);
+}
+
+/* Filete superior em vinho terracota (#732029) nos cards editoriais principais */
+.tex-card--accent::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 5px;
+  background: var(--brand-terracotta);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.tex-card > .section-head {
+  margin-bottom: var(--s-4);
+  max-width: none;
+}
+
+.tex-card :is(h2, .section-head h2) {
+  color: var(--brand-terracotta);
+  font-weight: 700;
+  line-height: 1.14;
+}
+
+.tex-card :is(h2, .section-head h2) .muted {
+  display: block;
+  margin-top: var(--s-2);
+  font-family: var(--font-text);
+  font-size: clamp(20.8px, 0.325vw + 19.5px, 24.05px);
+  font-weight: 600;
+  line-height: 1.38;
+  letter-spacing: -0.01em;
+  color: var(--p-ink);
+}
+
+.tex-card .section-head > p {
+  color: var(--p-ink);
+  font-weight: 500;
+  font-size: var(--t-lead);
+  line-height: 1.45;
+}
+
+.tex-card .measure {
+  max-width: var(--cfg-measure-ch, 62ch);
+}
+
+/* Lista de destaques com ícones em terracota (#732029) e valores de realce */
+.tex-highlights {
+  display: grid;
+  gap: var(--s-3);
+  margin-block: var(--s-4);
+}
+
+.tex-highlights li {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-3);
+  font-size: var(--t-body);
+  line-height: 1.45;
+  color: var(--p-ink);
+}
+
+.tex-highlights__icon {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  color: var(--brand-terracotta);
+  transform: translateY(4px);
+}
+
+.tex-highlights__label {
+  font-weight: 600;
+  color: var(--p-ink);
+}
+
+.tex-highlights__val--free {
+  font-weight: 600;
+  color: var(--brand-ewe);
+}
+
+/* Cartão interno creme dourado (Credenciamento, Secretaria, Sankofa) */
+.tex-seal-card {
+  margin-top: var(--s-4);
+  background: color-mix(in oklab, var(--brand-gold) 14%, #FFFFFF);
+  border: 1px solid color-mix(in oklab, var(--brand-gold) 36%, transparent);
+  border-radius: var(--r-md);
+  padding: var(--s-5) var(--s-6);
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+}
+
+.tex-seal-card__badge {
+  width: 84px;
+  height: 84px;
+  flex: none;
+  display: block;
+}
+
+.tex-seal-card__body {
+  flex: 1 1 0%;
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.tex-seal-card__title {
+  font-family: var(--font-display);
+  font-size: clamp(22.1px, 0.325vw + 20.8px, 26px);
+  font-weight: 600;
+  line-height: 1.22;
+  color: var(--p-ink);
+}
+
+.tex-seal-card__sub {
+  font-size: var(--t-small);
+  line-height: 1.4;
+  color: var(--p-ink);
+}
+
+.tex-seal-card__pill {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  white-space: normal;
+  margin-top: 4px;
+  padding: 5px var(--s-4);
+  border-radius: 999px;
+  background: var(--brand-ewe);
+  color: var(--brand-ewe-ink);
+  font-size: var(--t-label);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+/* Ajustes específicos de ritmo e limpeza visual nas seções com textura */
+#destaques .tex-card .abpn-frieze {
+  margin-bottom: var(--s-3);
+}
+
+#destaques .tex-card .rows > li {
+  padding-block: 8px;
+}
+
+#destaques .rows__value--free {
+  color: var(--brand-ewe);
+  font-weight: 600;
+}
+
+#destaques .symbolic-frame.tex-card {
+  padding: var(--s-4);
+}
+
+#objetivos .symbolic-frame--inline {
+  background: color-mix(in oklab, var(--brand-gold) 10%, #FFFFFF);
+  border: 1px solid color-mix(in oklab, var(--brand-gold) 34%, transparent);
+  border-radius: var(--r-md);
+  padding: var(--s-3);
+}
+
+#objetivos .symbolic-frame--inline svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+#objetivos .tex-card .rows > li {
+  padding-block: 11px;
+}
+
+#objetivos .tex-card .rows__value {
+  color: var(--brand-terracotta);
+  font-weight: 600;
+}
+
+#galeria .mo-pc__text.tex-card {
+  padding: clamp(26px, 2.6vw, 40px);
+}
+
+#galeria .mo-pc__visuals.frame.tex-card {
+  padding: 0;
+  background: #FFFFFF;
+}
+
+#galeria .ori-interactive {
+  background: color-mix(in oklab, var(--brand-gold) 9%, #FFFFFF);
+}
+
+#agenda .tex-card .sankofa-actions {
+  margin-top: var(--s-4);
+}
+
+#agenda .tex-card .reminder-form {
+  margin-top: var(--s-4);
+  padding-top: var(--s-4);
+}
+
+#agenda .tex-card .field input {
+  background: #FFFFFF;
+  border-color: color-mix(in oklab, var(--brand-ebony) 22%, transparent);
+}
+
+#faq .tex-card .faq-support {
+  background: color-mix(in oklab, var(--brand-gold) 10%, #FFFFFF);
+  border: 1px solid color-mix(in oklab, var(--brand-gold) 28%, transparent);
+  border-left: 3px solid var(--brand-gold);
+}
+
+#faq .faq-accordion.tex-card {
+  padding: clamp(20px, 2.2vw, 30px) clamp(24px, 2.6vw, 38px);
+  border-top: 1px solid color-mix(in oklab, var(--brand-ebony) 11%, transparent);
+}
+
+#faq .faq-accordion.tex-card .faq-item:last-child {
+  border-bottom: 0;
+}
+
+#faq .faq-accordion.tex-card .faq-item__trigger {
+  padding-block: 14px;
+  min-height: 58px;
+}
+
+#faq .faq-accordion.tex-card .faq-item__panel {
+  padding-bottom: 12px;
+}
+
+footer.closing > .wrap {
+  row-gap: var(--s-5);
+}
+
+footer.closing .closing__cta.tex-card {
+  gap: var(--s-4);
+  padding: clamp(20px, 2.2vw, 28px);
+}
+
+footer.closing .closing__cta > .close__media {
+  border-radius: var(--r-md);
+}
+
+footer.closing .closing__links.tex-card {
+  gap: var(--s-4);
+  padding: clamp(20px, 2.2vw, 26px);
+}
+
+@media (max-width: 639px) {
+  .tex-card {
+    padding: 20px;
+  }
+  .tex-seal-card {
+    padding: 14px 16px;
+    gap: var(--s-3);
+  }
+  .tex-seal-card__badge {
+    width: 64px;
+    height: 64px;
+  }
+  .tex-seal-card__pill {
+    white-space: normal;
+  }
+  #inscricoes .tex-card.stack-4 > * + * {
+    margin-top: var(--s-2);
+  }
+  #inscricoes .section-head {
+    margin-bottom: var(--s-2);
+  }
+  #inscricoes .tex-highlights {
+    gap: 6px;
+    margin-block: var(--s-2);
+  }
+  #inscricoes .tex-seal-card {
+    margin-top: var(--s-2);
+    padding: 10px 12px;
+  }
+  #inscricoes .reg-panel.tex-card {
+    padding: 16px;
+  }
+  #inscricoes .reg-form {
+    gap: 8px;
+  }
+  #galeria .mo-pc__text.tex-card {
+    padding: 20px;
+    gap: var(--s-4);
+  }
+  #galeria .mo-pc__steps {
+    gap: var(--s-4);
+  }
+  #galeria .mo-pc__step {
+    padding-bottom: var(--s-2);
+  }
+  #faq .faq-accordion.tex-card {
+    padding: 12px 18px;
+  }
+  footer.closing .closing__cta.tex-card,
+  footer.closing .closing__links.tex-card {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 540px) {
+  .footer-seal {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .hours {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+  .hours dd {
+    margin-bottom: var(--s-2);
+  }
+}
+
+@media (max-width: 399px) {
+  .tex-seal-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

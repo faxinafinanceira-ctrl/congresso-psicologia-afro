@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Portal do Retorno Projeto Mayla">
+  <rect width="64" height="64" rx="12" fill="#F8F6F2"/>
+  <path d="M12 56V34C12 19 23 10 32 8C41 10 52 19 52 34V56H42V34C42 25 36.5 19 32 17.5C27.5 19 22 25 22 34V56H12Z" fill="#732029"/>
+  <path d="M32 24a4.5 4.5 0 1 0 0 9a4.5 4.5 0 1 0 0-9zm0 11v12m-6-7h12" fill="none" stroke="#C49A45" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

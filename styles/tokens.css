@@ -1,0 +1,76 @@
+/*
+ * Tokens de identidade visual oficial do I Congresso Internacional de
+ * Psicologia Africana, Afrodiaspórica e Afro-Indígena.
+ * Cores, contrastes WCAG 2.1 AAA e tipografia permanecem exclusivamente aqui.
+ */
+
+:root {
+  /* Paleta oficial do Congresso (compatível com system.css / start.mjs brand) */
+  --p-bg: #F8F6F2;          /* Marfim Suave / Areia de Oxalá */
+  --p-surface: #EBE9E6;     /* Marfim aquecido para superfícies e cartões */
+  --p-ink: #1A1A1A;         /* Grafite Ébano da Terra Preta (14.8:1 sobre marfim) */
+  --p-muted: #474644;       /* Grafite suave acessível (>7.5:1 sobre marfim e superfície) */
+  --p-accent: #732029;      /* Vinho Terracota / Barro Ancestral (8.2:1 sobre marfim) */
+  --p-accent-ink: #F8F6F2;
+  --p-action: #732029;
+  --p-action-ink: #F8F6F2;
+
+  /* Superfície inversa (dark-band) */
+  --p-inv-bg: #1A1A1A;
+  --p-inv-surface: #252422;
+  --p-inv-ink: #F8F6F2;
+  --p-inv-muted: #C2BEB8;
+  --p-inv-accent: #D2AB5A;  /* Ouro Solar em alto contraste sobre Ébano (8.05:1 AAA) */
+  --p-inv-accent-ink: #1A1A1A;
+  --p-inv-action: #F8F6F2;
+  --p-inv-action-ink: #1A1A1A;
+
+  /* Cores simbólicas complementares da identidade visual */
+  --brand-terracotta: #732029;
+  --brand-gold: #C49A45;
+  --brand-gold-aaa: #D2AB5A;
+  --brand-ivory: #F8F6F2;
+  --brand-ebony: #1A1A1A;
+  --brand-ewe: #2E5339;     /* Verde Ewé / Folha Curadora (>8.5:1 com texto Marfim) */
+  --brand-ewe-ink: #F8F6F2;
+
+  /* Tipografia dealt (Literata + Figtree via start.mjs) */
+  --font-display: "Literata", Georgia, serif;
+  --font-text: "Figtree", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.02em;
+  --display-tracking-xl: -0.026em;
+
+  /* Escala tipográfica aumentada em 30% para maior legibilidade e equilíbrio visual */
+  --t-label: 16.9px;
+  --t-small: 18.2px;
+  --t-body: 20.8px;
+  --t-lead: 23.4px;
+  --t-card: 23.4px;
+  --t-h1: clamp(29.25px, 1.17vw + 24.05px, 40.95px);
+  --ly-h1-xl: clamp(29.25px, 1.17vw + 24.05px, 40.95px);
+  --t-h2: clamp(26px, 0.91vw + 22.1px, 36.4px);
+  --t-h3: clamp(20.8px, 0.26vw + 19.5px, 24.05px);
+  --t-stat: clamp(27.3px, 0.52vw + 24.7px, 33.8px);
+  --ly-lead: clamp(20.8px, 0.26vw + 20.15px, 23.4px);
+
+  /* Parâmetros comportamentais atualizados em tempo de execução por config-loader.js */
+  --cfg-axe-pulse-ms: 4000ms;
+  --cfg-reveal-ms: 650ms;
+  --cfg-kente-ms: 1200ms;
+  --cfg-gallery-ms: 380ms;
+  --cfg-modal-ms: 220ms;
+  --cfg-faq-ms: 200ms;
+  --cfg-modal-max-w: 800px;
+  --cfg-speaker-cols: 3;
+  --cfg-hover-lift: -2px;
+  --cfg-photo-zoom: 1.03;
+  --cfg-arrow-shift: 3px;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --t-lead: 26px;
+    --t-card: 26px;
+  }
+}

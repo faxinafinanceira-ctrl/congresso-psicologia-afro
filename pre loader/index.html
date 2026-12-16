@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Preloader Animado — Sprite Sheets WebP</title>
+
+  <!-- Pré-carrega o primeiro sprite sheet para exibir o quadro 0 sem flicker -->
+  <link rel="preload" as="image" href="./assets/pre/Grupo 01.webp" type="image/webp" />
+
+  <link rel="stylesheet" href="./css/preloader.css" />
+  <script src="./js/preloader.js" defer></script>
+</head>
+<body class="preloader-lock">
+  <!-- Overlay do Preloader em tela cheia com Canvas 1280x720 -->
+  <div
+    id="preloader"
+    role="status"
+    aria-label="Carregando site"
+    aria-live="polite"
+  >
+    <div class="preloader__stage">
+      <canvas id="preloader-canvas" width="1280" height="720"></canvas>
+    </div>
+  </div>
+
+  <!-- Conteúdo principal (placeholder para validar a revelação após o Upward Wipe) -->
+  <main class="site-main" id="main-content">
+    <section class="site-placeholder" aria-label="Conteúdo principal">
+      <span class="site-placeholder__badge">Preloader concluído</span>
+      <h1 class="site-placeholder__title">Conteúdo Principal do Site</h1>
+      <p class="site-placeholder__text">
+        Esta área é revelada pela transição <strong>Upward Wipe</strong> após os
+        88 quadros (3000 ms) e o evento <code>window.load</code>.
+      </p>
+    </section>
+  </main>
+</body>
+</html>

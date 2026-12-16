@@ -1,0 +1,471 @@
+/*
+ * Extensões de layout modular para a One-Page Web do I Congresso.
+ * Mantém o ritmo de telas (100svh / 200svh), linha de divisão k=6 e alinhamento em .wrap.
+ */
+
+/* Consumo dinâmico de limites geométricos externos vindos de panel.config.JSON */
+:root {
+  --nav: 96px;
+  --padt: 136px;
+  --hgap: 28px;
+  --hpadb: 32px;
+  --btn-h: 56px;
+  --btn-h-sm: 48px;
+  --icon: 20px;
+}
+
+@media (max-width: 639px) {
+  :root {
+    --nav: 96px;
+    --padt: 120px;
+    --hgap: 24px;
+    --hpadb: 28px;
+    --btn-h: 56px;
+    --btn-h-sm: 52px;
+    --gut: 20px;
+  }
+}
+
+body {
+  --container: var(--cfg-container-w, 1400px);
+}
+
+.measure {
+  max-width: var(--cfg-measure-ch, 62ch);
+}
+
+/* Ajuste proporcional de botões, campos e contêineres de texto para acompanhar +30% na tipografia */
+.btn {
+  height: auto;
+  min-height: var(--btn-h);
+  padding: 10px var(--s-6);
+  white-space: normal;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.btn--sm {
+  height: auto;
+  min-height: var(--btn-h-sm);
+  padding: 8px var(--s-5);
+}
+
+.m-arrow,
+html[data-buttons="pill"] .btn--primary::after,
+html[data-buttons="arrow"] :is(.btn--primary, .btn--secondary)::after {
+  width: 15px;
+  height: 15px;
+}
+
+.pill {
+  height: auto;
+  min-height: 40px;
+  padding: 6px var(--s-4);
+}
+
+.tab {
+  height: auto;
+  min-height: var(--btn-h-sm);
+  padding: 8px var(--s-5);
+}
+
+.section-head {
+  max-width: 920px;
+}
+
+.section-head p {
+  max-width: 64ch;
+}
+
+.field {
+  gap: 10px;
+}
+
+.field :is(input, select) {
+  height: auto;
+  min-height: var(--btn-h);
+  padding: 10px var(--s-4);
+  line-height: 1.35;
+}
+
+.field textarea {
+  min-height: 148px;
+  padding: var(--s-4);
+}
+
+.field__error::before {
+  width: 21px;
+  height: 21px;
+  font-size: 15.6px;
+}
+
+.rows > li > p {
+  max-width: 60ch;
+}
+
+@media (max-width: 479px) {
+  .rows > li {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .rows__value {
+    grid-column: 1;
+    grid-row: auto;
+    text-align: left;
+    white-space: normal;
+    max-width: none;
+  }
+}
+
+/* Altura fluida mínima por seção evitando cortes ou sobreposições com textos maiores */
+main > :is(section, .section),
+footer.closing {
+  height: auto;
+  min-height: calc(var(--h, 1) * 100svh);
+}
+
+main > :is(section, .section) > :is(.wrap, .container),
+footer.closing > .wrap {
+  height: auto;
+}
+
+main > :is(.hero, .section--hero) {
+  height: auto;
+  min-height: 100svh;
+}
+
+main > :is(.hero, .section--hero) > .wrap,
+main > :is(.hero, .section--hero) > .wrap > .hero-text {
+  height: auto;
+}
+
+[data-moment="pinned-chapters"].is-live {
+  height: auto;
+  min-height: calc((var(--mo-hold) + 1) * 100svh);
+}
+
+main [data-moment="pinned-chapters"][data-moment].is-live > .mo-pc__grid {
+  height: auto;
+  min-height: 100svh;
+  padding-top: calc(var(--nav) + var(--s-5));
+  padding-bottom: var(--s-6);
+  overflow: visible;
+}
+
+.nav {
+  background: #FFFFFF;
+  height: auto;
+  min-height: var(--nav);
+}
+
+/* Cabeçalho começando no canto esquerdo para comportar o nome completo do congresso */
+.nav > .nav__bar.wrap {
+  width: 100%;
+  max-width: none;
+  min-height: var(--nav);
+  padding-block: 8px;
+  padding-inline: clamp(12px, 2vw, 28px);
+}
+
+.nav__logo {
+  flex: 1 1 auto;
+  min-width: 0;
+  white-space: normal;
+  font-size: clamp(14.95px, 3.77vw, 17.55px);
+  line-height: 1.18;
+}
+
+.nav__logo img {
+  flex: none;
+  height: 28px;
+  width: auto;
+  border-radius: 4px;
+  display: block;
+}
+
+.nav__link {
+  font-size: 19.5px;
+  height: auto;
+  min-height: 44px;
+  padding: 6px var(--s-3);
+}
+
+.nav__link .chev {
+  width: 15px;
+  height: 15px;
+}
+
+.nav__actions .btn {
+  font-size: 19.5px;
+}
+
+@media (max-width: 1023px) {
+  .nav__toggle {
+    width: 52px;
+    height: 52px;
+  }
+  .nav.is-open .nav__link {
+    font-size: 26px;
+    height: auto;
+    min-height: 64px;
+    padding-block: 10px;
+  }
+  .nav:not(.is-open) .nav__actions .btn {
+    white-space: normal;
+    max-width: 230px;
+    height: auto;
+    min-height: var(--btn-h);
+    padding: 8px 16px;
+    line-height: 1.15;
+    text-align: center;
+  }
+}
+
+@media (max-width: 639px) {
+  :root:has(> body > nav.actionbar) {
+    --bar: calc(80px + env(safe-area-inset-bottom));
+  }
+  .actionbar {
+    height: auto;
+    min-height: calc(76px + env(safe-area-inset-bottom));
+    padding-block: var(--s-2);
+  }
+  .actionbar .btn {
+    height: auto;
+    min-height: 58px;
+    padding-block: 10px;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .nav__logo {
+    font-size: clamp(16.25px, 2.34vw, 19.5px);
+    line-height: 1.18;
+  }
+}
+
+@media (min-width: 1024px) {
+  .nav--centre .nav__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(12px, 1.5vw, 24px);
+  }
+  .nav--centre .nav__logo {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 500px;
+    font-size: clamp(16.9px, 1.365vw, 20.15px);
+    line-height: 1.18;
+  }
+  .nav--centre .nav__links {
+    flex: 0 0 auto;
+    justify-content: center;
+  }
+  .nav--centre .nav__actions {
+    flex: 0 0 auto;
+  }
+}
+
+@media (min-width: 1280px) and (max-width: 1400px) {
+  .nav--centre .nav__actions .btn {
+    max-width: 260px;
+    white-space: normal;
+    text-align: center;
+    height: auto;
+    min-height: var(--btn-h);
+    line-height: 1.15;
+    padding: 8px 20px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section > .wrap > .section-head {
+    margin-bottom: var(--cfg-section-gap, 48px);
+  }
+  .speakers-grid {
+    column-gap: var(--cfg-grid-gap, var(--gutter));
+  }
+  /* Padroniza o espaço inicial após o Hero em tela cheia e entre #faq e o rodapé */
+  #destaques {
+    padding-top: clamp(96px, 12svh, 132px);
+  }
+  #palestrantes {
+    --h: 1;
+  }
+  #congresso .frame--portrait {
+    width: 100%;
+    height: clamp(390px, 49svh, 480px);
+    aspect-ratio: auto;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .nav > .nav__bar.wrap {
+    padding-inline: 16px;
+  }
+  .nav--centre .nav__bar {
+    gap: 10px;
+  }
+  .nav--centre .nav__links {
+    gap: 0;
+  }
+  .nav--centre .nav__link {
+    font-size: 17.5px;
+    padding-inline: 5px;
+  }
+  .nav--centre .nav__link::before,
+  .nav--centre .nav__link[aria-current="page"]::after {
+    left: 5px;
+    right: 5px;
+  }
+  .nav--centre .nav__logo {
+    font-size: clamp(16.9px, 1.3vw, 19.5px);
+    line-height: 1.15;
+  }
+  .nav--centre .nav__actions .btn {
+    padding: 6px 12px;
+    font-size: 17.5px;
+    white-space: normal;
+    text-align: center;
+    max-width: 185px;
+    height: auto;
+    min-height: var(--btn-h);
+    line-height: 1.15;
+  }
+}
+
+/* Foco dourado oficial (#C49A45) com anel duplo de contraste */
+.btn--primary:focus-visible,
+a.btn--primary:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--brand-terracotta);
+  box-shadow: 0 0 0 4px var(--brand-gold);
+  outline-offset: 2px;
+}
+
+.ground-inverse .btn--primary:focus-visible,
+.ground-inverse button:focus-visible {
+  outline: 2px solid var(--brand-gold);
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--brand-gold) 40%, transparent);
+}
+
+/* Responsividade de tablet mantendo altura 1H enxuta sem áreas vazias */
+@media (min-width: 640px) and (max-width: 1279px) {
+  #destaques,
+  #congresso,
+  #objetivos,
+  #local,
+  #programacao,
+  #submissao,
+  #submissao-regras,
+  #inscricoes,
+  #palestrantes,
+  #faq {
+    --h: 1;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  #congresso .frame--portrait {
+    width: 100%;
+    height: clamp(270px, 34svh, 360px);
+    aspect-ratio: auto;
+  }
+}
+
+/* Ajustes para smartphones (<640px) evitando cortes, vãos excessivos ou vazamento em 320px */
+@media (max-width: 639px) {
+  main > section:not(.hero) {
+    padding-top: calc(var(--nav) + var(--s-3));
+    padding-bottom: calc(var(--s-3) + var(--bar));
+  }
+  main > section:not(.hero) .section-head {
+    margin-bottom: var(--s-3);
+  }
+  main > section .rows > li {
+    padding-block: 7px;
+  }
+  main > section .symbolic-frame {
+    padding: var(--s-2);
+  }
+  #congresso .frame--portrait {
+    width: 100%;
+    height: 220px;
+    aspect-ratio: auto;
+  }
+  #destaques { --hm: 2; }
+  #congresso { --hm: 1; }
+  #objetivos { --hm: 2; }
+  #local { --hm: 2; }
+  #galeria { --hm: 2; }
+  main > section#galeria { min-height: calc(var(--hm) * 100svh); }
+  #programacao { --hm: 2; }
+  #agenda { --hm: 1; }
+  #submissao { --hm: 1; }
+  #submissao-regras { --hm: 1; }
+  #inscricoes { --hm: 2; }
+  #palestrantes { --hm: 2; }
+  #faq { --hm: 2; }
+
+  .hero--photo {
+    --photo: 34svh;
+  }
+  .close__media {
+    aspect-ratio: 16 / 10;
+    height: auto;
+  }
+}
+
+/* Contenção rígida em 320px: impede qualquer botão ou campo de escapar horizontalmente */
+@media (max-width: 479px) {
+  .btn-row,
+  .sankofa-actions {
+    width: 100%;
+    max-width: 100%;
+  }
+  .btn {
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+    height: auto;
+    min-height: var(--btn-h);
+    line-height: 1.2;
+    padding-block: 10px;
+    padding-inline: var(--s-4);
+  }
+  .reg-panel,
+  .reg-form,
+  .reg-form > *,
+  .field,
+  .fieldset-group,
+  .field input,
+  .field select {
+    min-width: 0;
+    max-width: 100%;
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+/* Impressão acessível (PDF da Programação) */
+@media print {
+  .nav,
+  .actionbar,
+  .hero,
+  #agenda,
+  #inscricoes,
+  .schedule-controls__export,
+  .modal-backdrop {
+    display: none !important;
+  }
+  main > section,
+  footer.closing {
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 24px 0 !important;
+  }
+  #programacao [role="tabpanel"] {
+    display: block !important;
+  }
+}

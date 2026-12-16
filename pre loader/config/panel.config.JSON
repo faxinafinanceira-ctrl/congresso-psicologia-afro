@@ -1,0 +1,62 @@
+{
+  "preloader": {
+    "featureFlags": {
+      "enabled": true,
+      "_enabled": "Liga (true) ou desliga (false) a exibição do preloader na inicialização da página.",
+      "lockScroll": true,
+      "_lockScroll": "Bloqueia a rolagem do body enquanto o preloader estiver ativo.",
+      "respectReducedMotion": true,
+      "_respectReducedMotion": "Respeita a preferência do sistema prefers-reduced-motion: reduce, pulando a animação quadro a quadro.",
+      "waitForWindowLoad": true,
+      "_waitForWindowLoad": "Exige que o evento window.load tenha sido concluído antes de iniciar o Upward Wipe de saída.",
+      "dispatchFinishedEvent": true,
+      "_dispatchFinishedEvent": "Dispara o CustomEvent 'preloader:finished' no window ao iniciar a saída do preloader.",
+      "removeDomOnFinish": true,
+      "_removeDomOnFinish": "Remove o elemento #preloader do DOM após o término da transição CSS de saída."
+    },
+    "animacao": {
+      "totalDurationMs": 3000,
+      "_totalDurationMs": "Duração fixa total da sequência de quadros em milissegundos (3000 ms = 3s para 88 quadros a ~29,33 fps / ~34,09 ms por quadro).",
+      "exitTransitionMs": 600,
+      "_exitTransitionMs": "Duração da transição CSS Upward Wipe (transform/visibility) em milissegundos e fallback caso transitionend não dispare.",
+      "reducedMotionDelayMs": 0,
+      "_reducedMotionDelayMs": "Atraso opcional em milissegundos antes de ocultar o preloader quando prefers-reduced-motion: reduce está ativo."
+    },
+    "dimensoes": {
+      "canvasWidth": 1280,
+      "_canvasWidth": "Largura lógica interna do elemento canvas em pixels.",
+      "canvasHeight": 720,
+      "_canvasHeight": "Altura lógica interna do elemento canvas em pixels.",
+      "maxContainerWidthPx": 1280,
+      "_maxContainerWidthPx": "Largura máxima do container responsivo do preloader em pixels.",
+      "cols": 8,
+      "_cols": "Quantidade de colunas na grade interna de cada arquivo sprite sheet WebP.",
+      "rows": 1,
+      "_rows": "Quantidade de linhas na grade interna de cada arquivo sprite sheet WebP.",
+      "framesPerFile": 8,
+      "_framesPerFile": "Quantidade de quadros contidos em cada arquivo WebP.",
+      "totalFrames": 88,
+      "_totalFrames": "Número total de quadros da animação (11 arquivos x 8 quadros = 88, índices 0 a 87)."
+    },
+    "comportamento": {
+      "assetsBasePath": "./assets/pre/",
+      "_assetsBasePath": "Caminho base da pasta onde os arquivos WebP das sprite sheets estão armazenados.",
+      "files": [
+        "Grupo 01.webp",
+        "Grupo 02.webp",
+        "Grupo 03.webp",
+        "Grupo 04.webp",
+        "Grupo 05.webp",
+        "Grupo 06.webp",
+        "Grupo 07.webp",
+        "Grupo 08.webp",
+        "Grupo 09.webp",
+        "Grupo 10.webp",
+        "Grupo 11.webp"
+      ],
+      "_files": "Lista ordenada dos 11 arquivos WebP que compõem os 88 quadros da animação.",
+      "assetLoadTimeoutMs": 15000,
+      "_assetLoadTimeoutMs": "Tempo máximo de espera (ms) pelo carregamento das imagens antes de liberar o preloader em caso de falha de rede."
+    }
+  }
+}
